@@ -1028,7 +1028,14 @@ const ministryConfig = {
       blood: { label: "Blood Banks", symbol: "⬟", color: "#dc2626", type: "point" },
       lab: { label: "Laboratories", symbol: "⬢", color: "#60a5fa", type: "point" },
       ambulance: { label: "Ambulance Stations", symbol: "✦", color: "#facc15", type: "point" },
+      stores: { label: "Medical Stores", symbol: "▣", color: "#f9a8d4", type: "point" },
+      capacity: { label: "Hospital Capacity", symbol: "▰", color: "#c084fc", type: "point" },
+      equipment: { label: "Medical Equipment", symbol: "⬡", color: "#818cf8", type: "point" },
       hotspot: { label: "Disease Hotspots", symbol: "!", color: "#b91c1c", type: "area" },
+      vaccination: { label: "Vaccination Coverage", symbol: "vacc", color: "#2dd4bf", type: "area" },
+      doctor: { label: "Doctor Distribution", symbol: "doc", color: "#93c5fd", type: "area" },
+      nurse: { label: "Nurse Distribution", symbol: "nurse", color: "#bbf7d0", type: "area" },
+      emergency: { label: "Emergency Alerts", symbol: "!", color: "#fb7185", type: "point" },
       medicine: { label: "Medicine Distribution", symbol: "route", color: "#fda4af", type: "line", dash: "8 6" },
       access: { label: "Road Access", symbol: "road", color: "#94a3b8", type: "line", dash: "0" }
     }
@@ -1039,12 +1046,18 @@ const ministryConfig = {
     reportFocus: "school access, teacher distribution, learning outcomes and connected classrooms",
     categories: {
       university: { label: "Universities", symbol: "🎓", color: "#38bdf8", type: "point" },
+      publicUni: { label: "Public Universities", symbol: "◆", color: "#0ea5e9", type: "point" },
+      privateUni: { label: "Private Universities", symbol: "◇", color: "#67e8f9", type: "point" },
       college: { label: "Colleges / Teacher Training", symbol: "◆", color: "#22d3ee", type: "point" },
       secondary: { label: "Secondary Schools", symbol: "🏫", color: "#a78bfa", type: "point" },
       primary: { label: "Primary Schools", symbol: "●", color: "#7dd3fc", type: "point" },
       special: { label: "Special Schools", symbol: "✦", color: "#facc15", type: "point" },
       library: { label: "Libraries", symbol: "▣", color: "#c4b5fd", type: "point" },
+      performance: { label: "Exam Performance", symbol: "exam", color: "#facc15", type: "area" },
+      project: { label: "Infrastructure Projects", symbol: "proj", color: "#fb923c", type: "point" },
       internet: { label: "Internet Access", symbol: "net", color: "#5eead4", type: "area" },
+      electricity: { label: "Electricity Coverage", symbol: "elec", color: "#fde047", type: "area" },
+      classroom: { label: "Classroom Shortages", symbol: "!", color: "#ef4444", type: "point" },
       feeding: { label: "School Feeding Programme", symbol: "feed", color: "#86efac", type: "area" },
       vacancy: { label: "Teacher Vacancy Corridors", symbol: "vac", color: "#fb7185", type: "line", dash: "5 5" }
     }
@@ -1059,7 +1072,11 @@ const ministryConfig = {
       emerald: { label: "Emerald", symbol: "◆", color: "#10b981", type: "point" },
       coal: { label: "Coal", symbol: "■", color: "#111827", type: "point" },
       cobalt: { label: "Cobalt / Nickel", symbol: "▲", color: "#60a5fa", type: "point" },
+      limestone: { label: "Limestone", symbol: "▣", color: "#cbd5e1", type: "point" },
+      manganese: { label: "Manganese", symbol: "●", color: "#78716c", type: "point" },
+      iron: { label: "Iron", symbol: "■", color: "#991b1b", type: "point" },
       licence: { label: "Mining Licences", symbol: "lic", color: "#fdba74", type: "area" },
+      exploration: { label: "Exploration Areas", symbol: "exp", color: "#fef08a", type: "area" },
       plant: { label: "Processing Plants", symbol: "⬢", color: "#e879f9", type: "point" },
       rail: { label: "Rail Connections", symbol: "rail", color: "#cbd5e1", type: "line", dash: "10 6 2 6" },
       export: { label: "Export Routes", symbol: "route", color: "#f59e0b", type: "line", dash: "0" },
@@ -1074,8 +1091,11 @@ const ministryConfig = {
     categories: {
       hydro: { label: "Hydroelectric Stations", symbol: "⚡", color: "#38bdf8", type: "point" },
       solar: { label: "Solar Farms", symbol: "☀", color: "#facc15", type: "point" },
+      wind: { label: "Wind Farms", symbol: "✧", color: "#bae6fd", type: "point" },
       diesel: { label: "Diesel Plants", symbol: "■", color: "#64748b", type: "point" },
       substation: { label: "Substations", symbol: "⬢", color: "#fde68a", type: "point" },
+      consumer: { label: "Major Consumers", symbol: "◆", color: "#f472b6", type: "point" },
+      grid: { label: "Power Grid", symbol: "grid", color: "#fbbf24", type: "area" },
       transmission: { label: "Transmission Lines", symbol: "grid", color: "#f59e0b", type: "line", dash: "0" },
       outage: { label: "Power Outages", symbol: "!", color: "#ef4444", type: "area" },
       expansion: { label: "Expansion Projects", symbol: "exp", color: "#a78bfa", type: "line", dash: "7 7" }
@@ -1107,6 +1127,7 @@ const ministryConfig = {
       airport: { label: "Airports", symbol: "✈", color: "#38bdf8", type: "point" },
       border: { label: "Border Posts", symbol: "⬟", color: "#facc15", type: "point" },
       bridge: { label: "Bridges", symbol: "═", color: "#f97316", type: "point" },
+      traffic: { label: "Traffic Information", symbol: "●", color: "#22c55e", type: "point" },
       project: { label: "Road Projects", symbol: "proj", color: "#a78bfa", type: "line", dash: "8 6" },
       closure: { label: "Road Closures", symbol: "!", color: "#ef4444", type: "point" }
     }
@@ -1155,13 +1176,18 @@ const baseAssets = [
   ["health", "Kabwe Central Laboratory", "lab", "central", "Kabwe", 355, 418, "TB, malaria and cholera surveillance lab"],
   ["health", "Lusaka Blood Transfusion Centre", "blood", "lusaka", "Lusaka", 443, 536, "National blood bank"],
   ["health", "Mpika Ambulance Station", "ambulance", "muchinga", "Mpika", 490, 405, "Great North Road emergency response"],
+  ["health", "Medical Stores Limited Central Warehouse", "stores", "lusaka", "Lusaka", 436, 536, "National medicines warehouse and cold-chain dispatch"],
+  ["health", "Copperbelt Oxygen and ICU Capacity Node", "capacity", "copperbelt", "Ndola", 352, 218, "ICU beds, oxygen manifolds and ventilator capacity monitored daily"],
+  ["health", "Eastern Diagnostic Equipment Hub", "equipment", "eastern", "Chipata", 558, 550, "Radiology, laboratory and theatre equipment inventory"],
   ["health", "Chongwe Health Centre", "clinic", "lusaka", "Chongwe", 472, 510, "Urban clinic and vaccination site"],
   ["health", "Samfya Health Post", "post", "luapula", "Samfya", 476, 238, "Lake Bangweulu outreach"],
+  ["health", "Kabwe Emergency Operations Alert", "emergency", "central", "Kabwe", 356, 420, "Emergency operations centre alert for referral pressure"],
   ["health", "Cholera Watch - Kanyama", "hotspot", "lusaka", "Lusaka", 431, 532, "High-priority waterborne disease surveillance"],
 
-  ["education", "University of Zambia", "university", "lusaka", "Lusaka", 438, 523, "Public university; STEM and health sciences"],
-  ["education", "Copperbelt University", "university", "copperbelt", "Kitwe", 321, 201, "Public university; mining and engineering"],
-  ["education", "Mulungushi University", "university", "central", "Kabwe", 352, 410, "Public university; governance and agriculture"],
+  ["education", "University of Zambia", "publicUni", "lusaka", "Lusaka", 438, 523, "Public university; STEM and health sciences"],
+  ["education", "Copperbelt University", "publicUni", "copperbelt", "Kitwe", 321, 201, "Public university; mining and engineering"],
+  ["education", "Mulungushi University", "publicUni", "central", "Kabwe", 352, 410, "Public university; governance and agriculture"],
+  ["education", "Northrise University", "privateUni", "copperbelt", "Ndola", 358, 212, "Private university and digital skills programmes"],
   ["education", "Evelyn Hone College", "college", "lusaka", "Lusaka", 446, 536, "Technical and vocational training"],
   ["education", "Mansa College of Education", "college", "luapula", "Mansa", 454, 214, "Teacher training college"],
   ["education", "Kabulonga Secondary School", "secondary", "lusaka", "Lusaka", 451, 527, "Connected classroom pilot"],
@@ -1170,8 +1196,11 @@ const baseAssets = [
   ["education", "Mongu Primary Cluster", "primary", "western", "Mongu", 176, 454, "Floodplain school monitoring"],
   ["education", "Livingstone Public Library", "library", "southern", "Livingstone", 329, 675, "Library and digital learning hub"],
   ["education", "Chinsali Special Education Centre", "special", "muchinga", "Chinsali", 514, 335, "Inclusive education service"],
+  ["education", "Petauke Classroom Shortage Register", "classroom", "eastern", "Petauke", 542, 515, "Classroom deficit and furniture needs for growing enrolment"],
+  ["education", "Mongu Secondary Infrastructure Project", "project", "western", "Mongu", 178, 458, "Laboratory block and teacher housing construction"],
 
   ["mining", "Kansanshi Copper Mine", "copper", "north-western", "Solwezi", 252, 200, "Major copper and gold production complex"],
+  ["mining", "Kansanshi Gold Circuit", "gold", "north-western", "Solwezi", 258, 204, "Gold by-product recovery and export accounting"],
   ["mining", "Sentinel Mine", "copper", "north-western", "Kalumbila", 216, 176, "Large-scale open pit copper mine"],
   ["mining", "Lumwana Mine", "copper", "north-western", "Solwezi", 222, 220, "Copper concentrate production"],
   ["mining", "Kagem Emerald Mine", "emerald", "copperbelt", "Lufwanyama", 307, 190, "Emerald mining area"],
@@ -1179,7 +1208,10 @@ const baseAssets = [
   ["mining", "Konkola Copper Mines", "copper", "copperbelt", "Chingola", 316, 178, "Copper production and processing"],
   ["mining", "Maamba Collieries", "coal", "southern", "Sinazongwe", 413, 646, "Coal and thermal power supply"],
   ["mining", "Munali Nickel Mine", "cobalt", "southern", "Mazabuka", 400, 585, "Nickel sulphide operation"],
-  ["mining", "Ndola Lime Processing", "plant", "copperbelt", "Ndola", 355, 222, "Limestone processing plant"],
+  ["mining", "Ndola Lime Processing", "limestone", "copperbelt", "Ndola", 355, 222, "Limestone processing plant"],
+  ["mining", "Serenje Manganese Prospect", "manganese", "central", "Serenje", 432, 345, "Manganese exploration and licensing watch"],
+  ["mining", "Eastern Iron Occurrence", "iron", "eastern", "Petauke", 532, 514, "Iron occurrence under geological survey review"],
+  ["mining", "Solwezi Processing Plant", "plant", "north-western", "Solwezi", 249, 213, "Concentrator and minerals processing facility"],
   ["mining", "Safety Report - Chingola Shaft", "safety", "copperbelt", "Chingola", 318, 181, "High priority inspection follow-up"],
 
   ["energy", "Kariba North Bank", "hydro", "southern", "Siavonga", 451, 612, "Hydroelectric station on Lake Kariba"],
@@ -1187,8 +1219,11 @@ const baseAssets = [
   ["energy", "Itezhi-Tezhi Power Station", "hydro", "central", "Itezhi-Tezhi", 300, 535, "Hydropower and reservoir operations"],
   ["energy", "Bangweulu Solar Plant", "solar", "lusaka", "Lusaka", 459, 515, "Utility-scale solar generation"],
   ["energy", "Ngonye Solar Farm", "solar", "lusaka", "Lusaka", 448, 526, "Solar generation plant"],
+  ["energy", "Muchinga Wind Resource Pilot", "wind", "muchinga", "Chinsali", 518, 336, "Wind resource measurement and pilot farm readiness"],
   ["energy", "Maamba Thermal Plant", "diesel", "southern", "Sinazongwe", 414, 648, "Thermal generation near coal fields"],
   ["energy", "Kabwe Substation", "substation", "central", "Kabwe", 357, 419, "Grid interconnection node"],
+  ["energy", "Copperbelt Mining Load Centre", "consumer", "copperbelt", "Kitwe", 328, 207, "Major industrial electricity consumer cluster"],
+  ["energy", "Lusaka Water Utility Load Centre", "consumer", "lusaka", "Lusaka", 441, 530, "Critical water and sanitation power consumer"],
   ["energy", "Copperbelt Grid Outage", "outage", "copperbelt", "Kitwe", 329, 207, "Load interruption affecting industrial feeders"],
 
   ["agriculture", "Mkushi Farm Block", "commercial", "central", "Mkushi", 405, 370, "Commercial grain and horticulture block"],
@@ -1205,6 +1240,8 @@ const baseAssets = [
   ["transport", "Nakonde Border Post", "border", "muchinga", "Nakonde", 548, 292, "Northern trade corridor border"],
   ["transport", "Kazungula Border Post", "border", "southern", "Kazungula", 306, 691, "One-stop border crossing"],
   ["transport", "Victoria Falls Bridge", "bridge", "southern", "Livingstone", 322, 690, "International bridge crossing"],
+  ["transport", "Lusaka Traffic Operations Centre", "traffic", "lusaka", "Lusaka", 443, 526, "Urban traffic signal, congestion and incident monitoring"],
+  ["transport", "Copperbelt Freight Traffic Node", "traffic", "copperbelt", "Ndola", 354, 221, "Mining freight congestion and rail-road interchange"],
   ["transport", "Great North Road Closure", "closure", "central", "Kapiri Mposhi", 384, 386, "Bridge works causing partial closure"],
 
   ["water", "Kariba Dam", "dam", "southern", "Siavonga", 455, 615, "Hydropower and water regulation dam"],
@@ -1246,11 +1283,18 @@ const routes = [
 
 const areas = [
   ["health", "hotspot", "Lusaka Waterborne Disease Hotspot", "lusaka", "M424 520 C444 504 468 517 466 540 C453 557 424 554 414 536 Z"],
+  ["health", "vaccination", "Eastern Vaccination Coverage Belt", "eastern", "M505 495 C552 470 594 500 582 566 C552 604 508 584 490 540 Z"],
+  ["health", "doctor", "Lusaka-Copperbelt Doctor Distribution", "central", "M330 210 C410 230 460 370 452 528 C390 500 340 420 322 300 Z"],
+  ["health", "nurse", "Rural Nurse Deployment Coverage", "western", "M120 320 C194 288 246 368 230 520 C186 610 124 548 102 438 Z"],
   ["education", "internet", "Lusaka Connected Learning Coverage", "lusaka", "M420 500 C455 475 498 492 500 535 C482 565 430 560 406 534 Z"],
   ["education", "feeding", "Eastern School Feeding Coverage", "eastern", "M515 500 C558 478 596 500 584 565 C560 610 508 586 492 548 Z"],
+  ["education", "performance", "Copperbelt Exam Performance Cluster", "copperbelt", "M310 185 C348 160 386 188 378 232 C350 262 312 240 300 210 Z"],
+  ["education", "electricity", "Southern School Electricity Coverage", "southern", "M282 548 C360 500 442 560 432 652 C368 700 288 674 226 622 Z"],
   ["mining", "licence", "Copperbelt Licence Belt", "copperbelt", "M305 172 C340 148 380 170 383 220 C365 256 318 246 300 215 Z"],
   ["mining", "licence", "North-Western Exploration Licences", "north-western", "M190 150 C235 120 286 150 292 218 C252 255 186 247 150 210 Z"],
+  ["mining", "exploration", "Luapula Manganese Exploration Area", "luapula", "M402 142 C462 118 506 156 496 228 C452 260 400 232 382 184 Z"],
   ["mining", "env", "Kafue Headwaters Monitoring", "north-western", "M210 220 C250 198 305 230 296 278 C256 305 212 286 190 250 Z"],
+  ["energy", "grid", "National Power Grid Service Area", "central", "M300 250 C438 250 540 368 500 540 C420 635 296 575 252 458 Z"],
   ["energy", "outage", "Copperbelt Industrial Outage Zone", "copperbelt", "M315 188 C345 172 377 192 372 234 C346 258 312 244 302 214 Z"],
   ["agriculture", "livestock", "Barotse Livestock Plain", "western", "M126 390 C182 356 224 410 214 500 C190 560 128 530 112 460 Z"],
   ["agriculture", "crop", "Central Grain Belt", "central", "M270 340 C334 300 414 330 410 420 C366 478 290 486 246 430 Z"],
@@ -1419,6 +1463,54 @@ function nearestProvince(point) {
     if (d < bestDist) { best = p; bestDist = d; }
   });
   return best;
+}
+
+async function loadProvinceGeoJSON(url) {
+  const response = await fetch(url);
+  const geojson = await response.json();
+  applyProvinceGeoJSON(geojson);
+}
+
+function applyProvinceGeoJSON(geojson) {
+  const features = geojson && geojson.features ? geojson.features : [];
+  const rings = features.flatMap(feature => {
+    const geometry = feature.geometry || {};
+    if (geometry.type === "Polygon") return geometry.coordinates;
+    if (geometry.type === "MultiPolygon") return geometry.coordinates.flat();
+    return [];
+  });
+  const coords = rings.flat();
+  if (!coords.length) return;
+  const xs = coords.map(coord => coord[0]);
+  const ys = coords.map(coord => coord[1]);
+  const minX = Math.min(...xs);
+  const maxX = Math.max(...xs);
+  const minY = Math.min(...ys);
+  const maxY = Math.max(...ys);
+  const project = ([lon, lat]) => [
+    80 + ((lon - minX) / Math.max(maxX - minX, 0.0001)) * 520,
+    90 + ((maxY - lat) / Math.max(maxY - minY, 0.0001)) * 620
+  ];
+  features.forEach(feature => {
+    const name = String(feature.properties?.NAME_1 || feature.properties?.province || feature.properties?.name || "").toLowerCase();
+    const province = provinces.find(p => name.includes(p.name.toLowerCase()) || p.name.toLowerCase().includes(name));
+    if (!province) return;
+    const geometry = feature.geometry || {};
+    const polygon = geometry.type === "MultiPolygon" ? geometry.coordinates[0] : geometry.coordinates;
+    const outerRing = polygon && polygon[0] ? polygon[0] : [];
+    if (outerRing.length < 3) return;
+    province.d = outerRing.map((coord, index) => {
+      const [x, y] = project(coord);
+      return `${index ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }).join(" ") + " Z";
+    const center = outerRing.reduce((acc, coord) => {
+      const [x, y] = project(coord);
+      return [acc[0] + x, acc[1] + y];
+    }, [0, 0]);
+    province.center = [center[0] / outerRing.length, center[1] / outerRing.length];
+  });
+  buildProvinceLayer();
+  renderAll();
 }
 
 function init() {
@@ -2125,6 +2217,8 @@ window.selectAssetById = selectAssetById;
 window.selectAlert = selectAlert;
 window.setDistrict = setDistrict;
 window.resetMap = resetMap;
+window.loadProvinceGeoJSON = loadProvinceGeoJSON;
+window.applyProvinceGeoJSON = applyProvinceGeoJSON;
 
 init();
 </script>
